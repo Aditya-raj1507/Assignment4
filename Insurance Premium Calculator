@@ -1,0 +1,46 @@
+import java.util.*;
+public class assignment{
+        public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+
+        System.out.print("Enter your building type:");
+        String buildingType=sc.nextLine();
+        System.out.print("Enter your amount :$");
+        float amount=sc.nextFloat();
+        System.out.print("Number of previous claims:");
+        int claims=sc.nextInt();
+
+        float premium=0.0f;
+        float processingCharge=0.0f;
+        float discount=0.0f;
+
+        if(buildingType.equals("Domestic")) {
+            if(amount<100000){
+                premium=amount*0.003f;
+            }else{
+                premium=amount*0.0025f;
+            }
+            processingCharge= 50;
+                if(claims==0){
+                    discount=0.10f;
+            }
+        }
+        else if(buildingType.equals("Commercial")){
+            if (amount<250000){
+                premium=amount*0.005f;
+            }else{
+                premium=amount*0.0075f;
+            }
+            processingCharge=80;
+            if(claims==0){
+                discount=0.15f;
+            }
+        }
+
+        float total=premium+processingCharge;
+        float finalPremium=total-(total*discount);
+        System.out.printf("%.2f", finalPremium);
+
+        sc.close();
+    }
+}
